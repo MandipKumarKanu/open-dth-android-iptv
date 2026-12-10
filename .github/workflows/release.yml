@@ -6,6 +6,9 @@ on:
       - main
     tags:
       - "v*"
+  pull_request:
+    branches:
+      - main
 
 permissions:
   contents: write
@@ -28,6 +31,9 @@ jobs:
       - name: Set up Flutter
         uses: subosito/flutter-action@v2
         with:
+          # Flutter 3.35 raised the default Android minimum to API 24.
+          # Keep this pinned below 3.35 while the app targets Android 6 (API 23).
+          flutter-version: "3.32.8"
           channel: stable
           cache: true
 

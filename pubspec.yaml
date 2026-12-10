@@ -21,7 +21,8 @@ version: 2.1.0+3
 environment:
   # Color.withValues() (used throughout the UI) requires Flutter 3.27+ / Dart 3.6+.
   sdk: '>=3.6.0 <4.0.0'
-  flutter: '>=3.27.0'
+  # Flutter 3.35+ raises the default Android minimum to API 24.
+  flutter: '>=3.27.0 <3.35.0'
 
 # Dependencies specify other packages that your package needs in order to work.
 # To automatically upgrade your package dependencies to the latest versions
@@ -43,8 +44,10 @@ dependencies:
   # silently break track switching.
   video_player: 2.10.1
   http: ^1.2.0
-  path_provider: ^2.1.6
-  wakelock_plus: ^1.8.1
+  # 2.1.6 requires Flutter 3.38 and Android API 24; retain the API-23-compatible release.
+  path_provider: 2.1.5
+  # 1.4.0 supports Flutter 3.22+ and Android API 21; newer releases raise the floor.
+  wakelock_plus: 1.4.0
 
 dev_dependencies:
   flutter_test:
