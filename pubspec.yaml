@@ -1,31 +1,26 @@
 name: live_tv
 description: "Android TV IPTV player for public Indian M3U playlists — DTH-style EPG, remote-first UI, tuned for low-memory TVs."
-# The following line prevents the package from being accidentally published to
-# pub.dev using `flutter pub publish`. This is preferred for private packages.
-publish_to: 'none' # Remove this line if you wish to publish to pub.dev
+publish_to: 'none'
 
 version: 2.1.0+3
 
 environment:
-  # Color.withValues() (used throughout the UI) requires Flutter 3.27+ / Dart 3.6+.
-  # Flutter 3.35+ raises the default Android minimum to API 24, so keep this app
-  # on a compatible Flutter toolchain while Android 6 (API 23) support is required.
+  # Color.withValues() requires Flutter 3.27+ / Dart 3.6+.
+  # Flutter 3.35+ raises the default Android minimum to API 24.
   sdk: '>=3.6.0 <4.0.0'
   flutter: '>=3.27.0 <3.35.0'
 
 dependencies:
   flutter:
     sdk: flutter
-
   cupertino_icons: ^1.0.6
-  # Pinned exactly on purpose: the audio-track bridge in
-  # android/app/src/main/kotlin/com/example/live_tv/MainActivity.kt reaches
-  # into video_player's private ExoPlayer fields via reflection; upgrading may
-  # silently break track switching.
+  # Pinned because MainActivity uses reflection into video_player's ExoPlayer.
   video_player: 2.10.1
   http: ^1.2.0
-  path_provider: ^2.1.6
-  wakelock_plus: ^1.8.1
+  # 2.1.6 requires Flutter 3.38 and Android API 24; keep the API-23-compatible release.
+  path_provider: 2.1.5
+  # 1.4.0 supports Flutter 3.22+ and Android API 21; newer releases raise the floor.
+  wakelock_plus: 1.4.0
 
 dev_dependencies:
   flutter_test:
